@@ -1,0 +1,1239 @@
+CREATE DATABASE vehiclemaster;
+USE vehiclemaster;
+
+
+CREATE TABLE vehicle_master (
+    vehi_no VARCHAR(20) NOT NULL UNIQUE,
+    vehi_name VARCHAR(100) NOT NULL,
+    vehi_type VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE vehicle_details (
+    Vehicle_No              VARCHAR(50)      NOT NULL PRIMARY KEY,
+    Vehicle_Name            VARCHAR(100),
+    Vehicle_Type            VARCHAR(50),
+    Model_No                VARCHAR(50),
+    Consumption_Type        VARCHAR(50),
+    Seat_Capacity           VARCHAR(20),
+    Date_of_Purchase        DATE,
+    Kms_As_on_03_06_2025    int,
+    Kms_As_on               int,
+    Certificate_Expiry_Date DATE,
+    Permit_Details          VARCHAR(200),
+    Insurance_Details       VARCHAR(100),
+    Owner_Name              VARCHAR(100)
+);
+
+ALTER TABLE vehicle_details ADD Document_Path VARCHAR(500);
+
+insert into vehicle_details values( 'TN 67 F 2678','Kanichery Bus','Bus','AL PASV 4/88','Diesel','60+1','2006-06-01',62870,25050,'2024-06-05','Virudhunagar & Tirunelveli District Alone','45657','J Manikandan')
+insert into vehicle_details values( 'TN 67 H 9972','Virudhunagar Bus','Bus','S14E654453','Diesel','59+2','2008-08-01',453906,45000,NULL,'Virudhunagar & Madurai  District Alone',NULL,NULL)
+insert into vehicle_details values( 'TN 67 H 9963','Water bowser','Bowser',null,'Diesel','2+1','2008-08-01',1198,450,NULL,NULL,NULL,NULL)
+insert into vehicle_details values( 'TN 67 BA 1391','Fire Engine','Engine',NULL,'Diesel',NULL,'2013-12-01',29372,NULL,NULL,NULL,NULL,NULL)
+insert into vehicle_details values( 'TN 67 BD 9418','Xylo','Car','MAIPT2MLXG2J30266','Diesel','6+1','2016-09-01',269445,null,'2032-01-01','All over India',NULL,NULL)
+insert into vehicle_details values('TN 67 BF 4494','Etios','Car','MBJB49BT0001734850118','Diesel','4+1','2018-01-01',329000,NULL,'2033-03-11','All over India',NULL,'J Manikandan')
+insert into vehicle_details values( 'TN 67 BF 5757','Innova','Car','MBJAB3EM1025195830218','Diesel','6+1','2018-02-01',88305,null,'2033-03-07','All over India',null,'J Manikandan')
+insert into vehicle_details values( 'TN 67 BF 4898','Liva','Car','MBJK49BT/001043870218','Diesel','4+1','2018-02-01',299071,null,'2033-03-25','All over India',null,'J Manikandan')
+insert into vehicle_details values( 'TN 67 BH 8226','Ertiga','Car','MA3BNC42SJK102031','Diesel','6+1','2019-01-01',75743,null,'2034-02-12','All over India',null,'J Manikandan')
+insert into vehicle_details values( 'TN 67 BJ 7431','Mini Bus','Mini Bus','MBUWEL4XFS0264156','Diesel','22+1','2019-06-01',71455,null,null,'Virudhunagar & Madurai  District Alone','Virudhunagar & Tirunelveli District Alone',null)
+insert into vehicle_details values( 'TN 67 BL 0544','Izusu','Car','M3GTFR546LBA00309','Diesel','4+1','2020-10-01',118311,null,'2070-01-01','All over India',null,null)
+insert into vehicle_details values( 'TN 67 BL 8831','Scorpio','Car','MA1TA2XM2M2F49765','Diesel','6+1','2021-06-01',177627,null,'2070-01-01','All over India',null,null)
+insert into vehicle_details values( 'TN 67 BM 4949','Innova','Car','TNN079323','Diesel','5+1','2021-11-01',67129,null,'2037-01-18','All over India',null,'The Ramco cements Ltd')
+insert into vehicle_details values( 'TN 67 BC 5604','Bolero','Car',null,'Diesel','6+1','2022-12-01',114980,null,'2070-01-01','All over India',null,null)
+insert into vehicle_details values( 'TN 67 BP 8178','Swift','Car','MBHCZFB3SNK335300','CNG & Diesel','4+1','2023-02-01',117997,null,'2070-01-01','All over India',null,null)
+insert into vehicle_details values( 'TN 67 BR 6613','Ambulaance','Ambulance',null,'Diesel','5+1','2024-07-01',11667,null,null,'All over India',null,null)
+insert into vehicle_details values( 'TN 06 AH 5879','Innova','Car',null,'Diesel','5+1','2024-12-01',8400,null,null,'All over India',null,null)
+
+drop table vehicle_master;
+select * from vehicle_master;
+CREATE TABLE drivers (
+    driver_id varchar(20) PRIMARY KEY,
+    driver_name VARCHAR(150),
+    designation VARCHAR(100),
+    driver_type VARCHAR(50)
+);
+
+ALTER TABLE drivers
+ADD Document_Path1 VARCHAR(255),
+    Document_Path2 VARCHAR(255);
+
+select * from drivers;
+drop table drivers;
+CREATE TABLE vehiclemaster (
+  Ddate DATE,
+  vehi_no VARCHAR(20) FOREIGN KEY REFERENCES vehicle_master(vehi_no),
+  vehi_name VARCHAR(50),
+  vehi_type VARCHAR(100),
+  driver_id varchar(20) foreign key references drivers(driver_id),
+  driver_name varchar(150),
+  designation varchar(100),
+  driver_type varchar(150),
+  start_from VARCHAR(150),
+  destination VARCHAR(150),
+  start_km INT,
+  start_time VARCHAR(20),      
+  end_km INT,
+  end_time VARCHAR(20),
+  slipreq VARCHAR(10),
+  slip_given VARCHAR(20),
+  vehi_status VARCHAR(10),
+  emp_code VARCHAR(20) foreign key references RMCL_EMP_MASTER_UNIT_4X(emp_code),   
+  emp_name varchar(150),
+  pos_title VARCHAR(150),
+  for_whom varchar(150),
+
+);
+ALTER TABLE vehiclemaster
+ADD Created_At DATETIME DEFAULT GETDATE();
+
+select * from vehiclemaster;
+drop table if exists vehiclemaster;
+
+CREATE TABLE RMCL_EMP_MASTER_UNIT_4X(
+  emp_code VARCHAR(20) PRIMARY KEY,  
+  emp_name VARCHAR(150),
+  dept_desc VARCHAR(150),
+  pos_title VARCHAR(150),
+);
+
+create table vehicle_duty(
+vehi_num VARCHAR(20) NOT NULL UNIQUE,
+vehi_names varchar(100) not null,
+General varchar(100),
+second_shift varchar(100),
+third_shift varchar(100),
+Remark varchar(100)
+);
+
+create table vehicles_duty(
+Ddate DATE,
+vehi_num varchar(20) foreign key references vehicle_duty(vehi_num),
+vehi_names varchar(100),
+General varchar(100),
+second_shift varchar(100),
+third_shift varchar(100),
+twelve_sp1 varchar(500),
+twelve_sp2 varchar(500),
+Remark varchar(100),
+weekly_off varchar(500),
+on_duty varchar(500),
+on_leave varchar(500)
+);
+
+ALTER TABLE vehicle_duty
+ADD twelve_sp1 VARCHAR(500), twelve_sp2 VARCHAR(500);
+
+select * from vehicles_duty;
+drop table vehicles_duty;
+
+INSERT INTO vehicle_duty (vehi_num, vehi_names, General, second_shift, third_shift, Remark) VALUES
+('TN 06 AH 5879', 'Innova', 'Ravichandran', NULL, NULL, 'Unit Head'),
+('TN 67 BF 5757', 'Innova New', 'Raghuraman', NULL, NULL, 'VIP Vehicle'),
+('TN 67 BM 4949', 'Innova', 'Vignesh Kannan', NULL, NULL, 'VIP Vehicle'),
+('TN 67 H 8226', 'Ertiga', 'Kumar', NULL, NULL, 'VIP Vehicle'),
+('TN 67 BD 9418', 'Xylo', 'Jesuraj', NULL, NULL, NULL),
+('TN 67 BL 8813', 'Scorpio', 'Vignesh Kannan', NULL, NULL, NULL),
+('TN 67 BP 5604', 'Bolero', 'Ramamoorthy', NULL, NULL, NULL),
+('TN 67 BP 8178', 'Maruti Swift Dzire', 'Manoj Kumar', NULL, NULL, NULL),
+('TN 67 BF 4494', 'Etios', 'Raghuraman', NULL, NULL, NULL),
+('TN 67 BF 4898', 'Liva', 'Suresh', NULL, NULL, NULL),
+('TN 67 BC 5235', 'Ambulance', 'Rajan', 'Kalidoss','Veeramani', NULL),
+('TN 67 H 9972', 'Bus Vnr', 'Kumar', NULL, NULL, NULL),
+('TN 67 F 2678', 'Bus Kanichery', 'Ayyanar', NULL, NULL, NULL),
+('TN 67 BH 9963', 'Water Boozer', 'Lakshmanan', 'Sankar Ganesh', 'Palani', NULL),
+('TN 67 BA 1391', 'Fire Tender', NULL, 'Boopalan', NULL, NULL),
+('TN 67 BL 0544', 'Isuzu', 'Gopinath', NULL, NULL, NULL),
+('TN 67 BJ 7431', 'Mini Van', 'Kumar', NULL, NULL, NULL);
+
+drop table vehicle_duty;
+
+select * from vehicle_duty;
+vehi_type VARCHAR(100),
+drop table vehis_req_by;
+
+
+ALTER TABLE vehicle
+ADD CONSTRAINT fk_vehicle_emp
+FOREIGN KEY (emp_code) REFERENCES vehi_req_by(emp_code);
+
+
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02139','MANIKANDAN J','ACCOUNTS','AVP-ACCOUNTS');
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03341','VENKATESH K','ACCOUNTS','GM-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03483','JEYAVIJAY UVINBRIGHT J','ACCOUNTS','MANAGER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08315','NEEMALESH BABU V','ACCOUNTS','MANAGER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03418','PARAMASIVAN C','ACCOUNTS','ASST.MANAGER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04372','SANDEEP P','ACCOUNTS','ASST.MANAGER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04386','PARTHASARATHI I','ACCOUNTS','ASST.MANAGER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04388','KALIRAJ A','ACCOUNTS','ASST.MANAGER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07479','CHINNARAJA MUNICHAMY','ACCOUNTS','JR.MANAGER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04666','SELVAM M','ACCOUNTS','JR.MANAGER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05252','SANKAR S','ACCOUNTS','SR.OFFICER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04950','MARIMUTHU T','ACCOUNTS','SR.OFFICER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05083','MUTHU A','ACCOUNTS','SR.OFFICER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05698','BALA CHANDAR M','ACCOUNTS','OFFICER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07530','BALAJI ALAGAN','ACCOUNTS','ASST.OFFICER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08483','KARTHI V','ACCOUNTS','ASST.OFFICER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08484','V PARTHASARATHY','ACCOUNTS','ASST.OFFICER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07761','SIVAGAMINATHAN P RAYAN S','ACCOUNTS','ASST.OFFICER-ACCOUNTS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03294','SARAVANA KRISHNAN D','ADMINISTRATION GENERAL','DY.MANAGER-PACKING PLANT')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06613','SARGURU S','AUTO','ENGINEER-AUTO')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03138','NAVANEETHAN M','CEMENT DESP. SECTION','MANAGER-CDS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02561','RAMESH P','CEMENT DESP. SECTION','DY.MANAGER-CDS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04576','THANGA PANDIAN K','CEMENT DESP. SECTION','JR.MANAGER-CDS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04788','MUTHUKRISHNAN A','CEMENT DESP. SECTION','SR.OFFICER-CDS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06352','RAJESH SELVARAJ','CEMENT DESP. SECTION','DY.OFFICER-CDS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05003','SARAVANA GURU P','CEMENT DESP. SECTION','ASST.OFFICER-CDS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('I02001','VENKATESWARAPANDIAN NARAYANASAMY','CEMENT DESP. SECTION','JR.MANAGER-CDS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04779','SHANKAR GURU R','CEMENT MILL','JR.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02002','ESWARAN M','CIVIL','GM-HORTICULTURE')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02620','SENTHIL KUMAR V','CIVIL','SR.DGM-CIVIL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03625','RAMASUBRAMANIAN S','CIVIL','AGM-CIVIL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02585','SRINIVASAN R','CIVIL','DY.MANAGER-CIVIL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06690','MARUTHARAJ','CIVIL','DY.MANAGER-CIVIL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06793','MANIKANDAN THANGARAJ','CIVIL','DY.MANAGER-CIVIL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06821','SUJITHRAJA SHANMUGAM','CIVIL','DY. MANAGER-HORTICULTURE')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07082','THAMOTHARAN AMMAIAPPAN','CIVIL','ASST.MANAGER-CIVIL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08408','AJITHKUMAR N','CIVIL','ASST.MANAGER-CIVIL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07277','MARUTHUKUMAR','CIVIL','JR. MANAGER-HORTICULTURE')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05186','MUPPUDATHI T','CIVIL','JR.MANAGER-CIVIL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05580','RAMHARIHARAN S','CIVIL','JR.MANAGER-CIVIL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('I01935','BHAVANI D','CIVIL','ASST. OFFICER-ECO PARK')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03430','SAKTHI VENKADESAN V','COAL HANDLING','ASST.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06097','SRIPATHI D','COAL MILL','ENGINEER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05861','JOE SAHAYA RAJ J','DRY MIX PLANT','OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M01991','MAHESH S M','ELECTRICAL','GM-ELECTRICAL & INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03446','ANANDA KUMAR R','ELECTRICAL','DGM-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M01952','PARTHIBAN C','ELECTRICAL','AGM-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05173','VEERARAGHAVAN S V','ELECTRICAL','SR.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02577','RAJAGOPAL  J','ELECTRICAL','SR.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03252','AJMEER A','ELECTRICAL','DY.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03588','MANIKANDAN D','ELECTRICAL','DY.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03597','SIVASUBRAMANIAN G','ELECTRICAL','DY.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06917','VISHNU SHANKAR','ELECTRICAL','DY.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07085','MADHANKUMAR J','ELECTRICAL','ASST.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03598','PATRIC PONRAJ V','ELECTRICAL','ASST.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04580','SELVAGANESH T','ELECTRICAL','ASST.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04929','KARTHICKKUMAR N','ELECTRICAL','JR.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05882','RAGURAM M','ELECTRICAL','SR.ENGINEER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07832','PANDITHURAI K','ELECTRICAL','DY.ENGINEER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08057','GUNASEKARAN R','ENVIRONMENT','MANAGER-ENVIRONMENT')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08393','M NAVEEN KUMAR','ENVIRONMENT','ASST. MANAGER-CSR')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04316','RENGARAJ R','GEOLOGICAL','DGM-GEOLOGY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03947','KARUNAKARAN C','GEOLOGICAL','AGM-GEOLOGY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04439','SHUNMUGAM V C','GEOLOGICAL','AGM-GEOLOGY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07705','SURESH E','GEOLOGICAL','SR.MANAGER-GEOLOGY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05253','VIJAYA KUMAR S','GEOLOGICAL','JR.MANAGER-GEOLOGY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06273','A INIGO JEGANATH','HUMAN RESOURCES','AGM-HR')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06372','SIVAKUMAR A','HUMAN RESOURCES','MANAGER - HR')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03450','MANICKAM D','HUMAN RESOURCES','MANAGER-TIME OFFICE')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04719','KASIRAJAN K S','HUMAN RESOURCES','DY.MANAGER - HR')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04772','VINOTH KUMAR A','HUMAN RESOURCES','ASST.MANAGER-TIME OFFICE')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03731','SANKARESWARAN S','HUMAN RESOURCES','ASST.MANAGER-TIME OFFICE')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07707','DEEPAK','HUMAN RESOURCES','ASST.MANAGER - HR')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05207','PRASANNAVENKATESH R','HUMAN RESOURCES','JR MANAGER - HR')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03148','BALAMURUGAN C','INFORMATION TECHNOLOGY','SR.MANAGER-IT')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02259','BOOPATHI RAJA R','INFORMATION TECHNOLOGY','SR.MANAGER-IT')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07308','BALASUBRAMANIAN KADARKARAI','INFORMATION TECHNOLOGY','MANAGER-IT')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('I01283','VEERAMANIKANDAN K','INFORMATION TECHNOLOGY','ASST.MANAGER-IT')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('I01820','PANNEER SELVAM G','INFORMATION TECHNOLOGY','SR.OFFICER-IT')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03049','SARAVANA KUMAR D','INSTRUMENTATION','SR.DGM-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03903','PRABHU M','INSTRUMENTATION','DGM-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04919','VENGADESH R','INSTRUMENTATION','SR.MANAGER-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03537','BALAMURUGAN K','INSTRUMENTATION','DY.MANAGER-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04585','SANKAR P','INSTRUMENTATION','DY.MANAGER-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06735','KARUNAMOORTHY E','INSTRUMENTATION','DY.MANAGER-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04489','PRAVEEN KUMAR A M','INSTRUMENTATION','ASST.MANAGER-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03975','SOMASUNDARAM S','INSTRUMENTATION','ASST.MANAGER-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04590','RAJA M','INSTRUMENTATION','ASST.MANAGER-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04661','SRITHAR S','INSTRUMENTATION','JR.MANAGER-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04887','ARUMUGAM M','INSTRUMENTATION','JR.MANAGER-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03518','KALIMUTHU M','KILN-1','DY.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03668','SHUNMUGARAJ K','KILN-2','ASST.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02039','GOPALAKRISHNAN P','LABORATORY','DGM-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02252','SEENIVASAN NARAYANASAMY','LABORATORY','AGM-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02837','SATHYA SAI R N','LABORATORY','SR.MANAGER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02315','BALAMURUGAN K','LABORATORY','MANAGER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06645','SIVAKUMAR D','LABORATORY','MANAGER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03236','PIRAMANAYAGAM S','LABORATORY','DY.MANAGER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03491','CHINNAPPAR M','LABORATORY','DY.MANAGER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04632','ESAKKICHITHAMBARAM M','LABORATORY','ASST.MANAGER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04186','GURUSAMY M','LABORATORY','ASST.MANAGER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03997','RAJA C','LABORATORY','ASST.MANAGER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05628','SIVA ANANDHAN J','LABORATORY','SR.OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06402','PRASSANNA KARNAN','LABORATORY','OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06131','MANIMARAN P','LABORATORY','OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06132','BABU S','LABORATORY','OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07313','T BLESSWIN SAMUEL','LABORATORY','DY.OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07400','SUGUMARAN G','LABORATORY','DY.OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07214','MAKESHKUMAR MUNIYANDI','LABORATORY','DY.OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('I01858','SATHEESHKUMAR S','LAIS&ESTAT','ASST.OFFICER-LIAISON')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M01510','SANJEEVI R','LANDS & ESTATE','AGM-LIAISON')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05634','MURUGAN S','LANDS & ESTATE','SR.MANAGER-LANDS & LIAISON')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04291','THIRUPATHI P','LANDS & ESTATE','SR.MANAGER-LANDS & LIAISON')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02214','AYYAPPAN S','LANDS & ESTATE','MANAGER-LIAISON')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08461','RAMACHANDRAN','LANDS & ESTATE','JR.MANAGER-LANDS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06962','DHANUSKODI','LEGAL','MANAGER-LEGAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07038','SAMPATHKUMAR MARIMUTHU','MANAGEMENT SERVICES','DY.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('I01401','RAMESH G','MANAGEMENT SERVICES','DY.MANAGER-MGMT. SERVICES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M01562','LAKSHMANAN S','MANUFACTURING GENERAL','VICE PRESIDENT-MFG.')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03379','ARVIND R SHENOY','MECHANICAL','SDGM-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03763','RAMSHANKAR K S','MECHANICAL','DGM-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04916','ARUN RAVI','MECHANICAL','AGM-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04524','DINESH KUMAR S','MECHANICAL','SR.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06360','SREESAKTHIVEL','MECHANICAL','MANAGER-PROJECT')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03248','MUNEESWARAN K','MECHANICAL','DY.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06176','VISHNUSANKAR M R','MECHANICAL','DY.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03845','MARIVEL M','MECHANICAL','DY.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03849','MUNEESTHANGAM C','MECHANICAL','DY.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06918','RAMESH SELVARAJ','MECHANICAL','DY.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07080','GOKULAKRISHNAN N','MECHANICAL','ASST.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07081','A SAMUNDEESWARAN','MECHANICAL','ASST.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07299','KARTHIK KRISHNA GOVINDARAJAN','MECHANICAL','ASST.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03844','SASI KUMAR K','MECHANICAL','ASST.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07892','KARTHIKEYAN G','MECHANICAL','ASST.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08204','VIGNESH ARIVALAGAN','MECHANICAL','JR.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('R00009','KANAKARAJ M','MECHANICAL','CONCRETE PUMP OPERATOR')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('R00011','SHIYAM KUMAR B','MECHANICAL','BATCHING PLANT OPERATOR')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('I01851','SIVAGURUNATHAN KANNAN','MECHANICAL','ASST.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('I01576','RAJ KUMAR ANTHONI SAMY','MECHANICAL','ENGINEER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03205','KESAVAN S','MINES','SR.DGM - MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05115','SARAVANAN K','MINES','SR.DGM - MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05229','MASOOM BASHA MD S','MINES','AGM-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04891','KARTHIKEYAN G','MINES','SR.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02319','RAMESH N','MINES','SR.MANAGER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05801','NALLAPERUMAL S','MINES','SR.MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03970','RAVIKUMAR G','MINES','MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03971','MAHESH V','MINES','MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02286','SELVARAJ. K','MINES','MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07706','ARIMAVALAVAN','MINES','MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02583','MANIKANDAN M','MINES','MANAGER-INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06418','VADDAMANI CHANDRA PRAKASH REDDY','MINES','MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07629','RAJARAJAN SAMINATHAN','MINES','DY.MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07007','PRATHEEP MUTHU NADAR','MINES','DY.MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06833','GODAVARTHY UMASANKAR','MINES','DY.MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03996','KRITTINAN R','MINES','ASST.MANAGER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07573','VASANTHAKUMAR T','MINES','ASST.MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04692','PRABHU ANAND S R','MINES','ASST.MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08089','VARIGADDI MANJUNATH','MINES','ASST.MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08178','REVANTH API K A','MINES','ASST.MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08179','SAKTHIVEL D','MINES','ASST.MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08076','LOGESHWAR KANNUPAIYAN','MINES','ASST.MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07940','HARISH KUMAR N','MINES','ASST.MANAGER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('W01021','RAMA MOORTHI R','MINES','ASST.MANAGER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03496','SUBRAMANIAN S','MINES','ASST.MANAGER-CIVIL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05310','THANGARAJA P','MINES','JR.MANAGER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02019','BALAMURUGAN K','MINES','JR.MANAGER-LIAISON')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05217','DEIVANAYAGAM PILLAI N P','MINES','SR.ENGINEER-ELECTRICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07897','R JOTHIVEL','MINES','ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08023','MOHANRAJ RAMALINGAM','MINES','ENGINEER-SURVEY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06433','KRISHNAMOORTHY MUNUSAMY','MINES','ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07650','MUTHUPANDI B','MINES','ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06133','PRAKASH S','MINES','OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06100','KALEESHWARAN R','MINES','ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06625','SATHEESH KUMAR M','MINES','ENGINEER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07075','MOHANRAM P','MINES','DY.ENGINEER-AUTO')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07686','PRASHANTH M R','MINES','DY.ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07199','M GOPI KRISHNA','MINES','DY.ENGINEER-MINING')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08346','RAJASEKARAN B','MINES','DY.ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08355','DIVAKAR N','MINES','DY.ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08362','LOHESHWARAN','MINES','DY.ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07994','ARUN RAJ M','MINES','DY.OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08010','ASHOK KUMAR P','MINES','DY.ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07939','ABIMANYU RAMESHKUMAR','MINES','DY.ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07941','DINESHKUMAR CHANDRASEKAR','MINES','DY.ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07970','KASILINGESHWARAN GANDHI','MINES','DY.OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07972','HEMACHANDRAN N R','MINES','DY.OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07886','RAMESH KANNAN M','MINES','DY.ENGINEER - INSTRUMENTATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05893','KANNAN P','MINES','ASST.ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05894','LAWRANCE M','MINES','ASST.ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05905','SOMASUNDARAM B','MINES','ASST.ENGINEER-MINES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05521','SATHEESHKUMAR R','MINES','JR.ENGINEER-MINING')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05701','VIJAYANAND R','OCCUPATIONAL HEALTH CENTRE','SR.DGM-MEDICAL & OHS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07740','SIVAKUMAR','OCCUPATIONAL HEALTH CENTRE','MANAGER-MEDICAL & OHS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04646','SUBBIAH S','OCCUPATIONAL HEALTH CENTRE','ASST.MANAGER-PARAMEDICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03153','LILLY ANGEL J','OCCUPATIONAL HEALTH CENTRE','SR.OFFICER-NURSING')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05800','SELVAKUMAR S','OCCUPATIONAL HEALTH CENTRE','SR.OFFICER-NURSING')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07952','S RAMESH','OCCUPATIONAL HEALTH CENTRE','ASST.OFFICER-PHARMACY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06582','GANDHIMATHI D','OCCUPATIONAL HEALTH CENTRE','JR.OFFICER-NURSING')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07597','SUBATHRA ALIAS PADMA R','OCCUPATIONAL HEALTH CENTRE','JR.OFFICER-NURSING')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03674','PAUL PANDI S','PACKPLANT','DY.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03157','RAMESH BALAIAH S','POWER PLANT','DY.MANAGER-POWER PLANT')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04403','SURESH V','PROCESS','SR.DGM-PROCESS & QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02095','NATESAN V','PROCESS','AGM-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M01766','JAYAHARAN S','PROCESS','AGM-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M01956','MAREESWARAN S','PROCESS','AGM-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M01959','SRINIVASAN G','PROCESS','AGM-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M01951','RAMASUBRAMANIAN V','PROCESS','SR.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03238','MURUGESAN B','PROCESS','DY.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04600','VIGNESH R','PROCESS','ASST.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04614','MANJAKILI RAMASAMY K','PROCESS','ASST.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04623','KALIMURUGAN B','PROCESS','ASST.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07438','MUTHUKUMAR R','PROCESS','ASST.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07439','GANESHPRABHU U','PROCESS','ASST.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04371','VIJAYARAAGAVAN S M S','PROCESS','ASST.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04986','JANAKI RAMAN S','PROCESS','JR.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05534','JEYAPANDI R','PROCESS','JR.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05568','GANESAN M','PROCESS','JR.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05571','MARIAPPAN A','PROCESS','JR.MANAGER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06115','VIGNESH PANDIAN C','PROCESS','SR.OFFICER-QC')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06399','RAMESH R','PROCESS','OFFICER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07795','P KARTHIKRAJA','PROCESS','DY.OFFICER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07992','ARUNKUMAR K','PROCESS','DY.OFFICER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07993','PARTHASARATHI','PROCESS','DY.OFFICER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07420','SANTHOSH R','PROCESS','DY.OFFICER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07397','GANESH M','PROCESS','DY.OFFICER-PROCESS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06483','RAKKAPPAN K','PROJECTS','ENGINEER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02822','RAM MOHAN S','RAW MILL','DGM-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02582','MEENAKSHISUNDARAM S','RAW MILL','MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('I01698','NAVANEETHAKRISHNAN JAYARAMRAJA ','RAW MILL','DY.MANAGER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05812','VIJAY P','SAFETY','SR.MANAGER - SAFETY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08086','PAWIN VIVID R','SAFETY','ASST.MANAGER-SAFETY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08409','J VIJAYA KUMAR','SECURITY WATCH & WARD','SR.MANAGER-SECURITY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05394','ALAGU ARUMUGAM L','SECURITY WATCH & WARD','OFFICER-SECURITY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05398','RAVIKUMAR S','SECURITY WATCH & WARD','OFFICER-SECURITY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08213','A S ATHIMOOLAM','SECURITY WATCH & WARD','JR.OFFICER-SECURITY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M08310','MUTHUMARIAPPAN M','SECURITY WATCH & WARD','JR.OFFICER-SECURITY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M07674','V PRASANNA KUMAR','SECURITY WATCH & WARD','JR.OFFICER-SECURITY')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02168','GANESAN J','STORES','AGM-MATERIALS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02599','KARUNAKARAN B','STORES','MANAGER-MATERIALS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02658','RAVICHANDRAN K','STORES','MANAGER-MATERIALS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04556','GANESH S','STORES','DY.MANAGER-MATERIALS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M02669','MUNIYANDI A','STORES','ASST.MANAGER-MATERIALS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05474','FAIZUL HUSSAIN KHAN','STORES','ASST.MANAGER-MATERIALS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M03456','BALASUBRAMANIAM K','STORES','ASST.MANAGER-MATERIALS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04663','KALIRAJAN M','STORES','JR.MANAGER-MATERIALS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M05526','VENKATRAM BHARATHI M','STORES','SR.OFFICER-MATERIALS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06217','VELLADURAI M','STORES','ENGINEER-MATERIALS')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('I02022','JEBA JERIN J','STORES','JR.OFFICER-STORES')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M04774','VELMURUGAN P','THERMAL POWER PLANT','DY.MANAGER-BOILER OPERATION')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06682','AMOS','THERMAL POWER PLANT','ENGINEER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06482','MUTHUPANDI PICHAIKANI','WORK SHOP','ENGINEER-MECHANICAL')	
+insert into RMCL_EMP_MASTER_UNIT_4X values('M06188','RAJKUMAR A','WORKS GENERAL','JR.MANAGER-SUPPORT SERVICES')	
+
+INSERT INTO vehicle_master (vehi_no, vehi_name, vehi_type) VALUES
+('TN 67 BF 5757', 'Innova', 'Car'),
+('TN 67 BM 4949', 'Innova', 'Car'),
+('TN 06 AH 5879', 'Innova', 'Car'),
+('TN 67 BH 8226', 'Ertiga', 'Car'),
+('TN 67 BD 9418', 'Xylo', 'Car'),
+('TN 67 BL 8831', 'Scorpio', 'Car'),
+('TN 67 BC 5604', 'Bolero', 'Car'),
+('TN 67 BF 4898', 'Liva', 'Car'),
+('TN 67 BF 4494', 'Etios', 'Car'),
+('TN 67 BP 8178', 'Swift', 'Car'),
+('TN 67 BL 0544', 'Izusu', 'Car'),
+('TN 67 F 2678', 'Kanichery Bus', 'Bus'),
+('TN 67 H 9972', 'Virudhunagar Bus', 'Bus'),
+('TN 67 BR 6613', 'Ambulaance', 'Ambulance'),
+('TN 67 H 9963', 'Water bowser', 'Bowser'),
+('TN 67 BA 1391', 'Fire Engine', 'Engine'),
+('TN 67 BJ 7431', 'Mini Bus', 'Mini Bus'),
+('TN 67 BA 9239', 'Mineral Water', 'Mineral Water');
+
+select * from vehicle_master;
+
+INSERT INTO drivers (driver_id, driver_name, designation, driver_type) VALUES
+('M02647', 'KUMAR V', 'DRIVER', 'Company'),
+('M03911', 'SURESH K', 'DRIVER', 'Company'),
+('M03519', 'RAMAMOORTHY V', 'DRIVER', 'Company'),
+('M03979', 'RAVICHANDRAN V', 'DRIVER', 'Company'),
+('M04323', 'GURUSAMY R', 'DRIVER', 'Company'),
+('M04549', 'RAGHURAMAN N', 'DRIVER', 'Company'),
+('M04873', 'MANOJ KUMAR A', 'DRIVER', 'Company'),
+('M04976', 'VIGNESH KANNAN R', 'DRIVER', 'Company'),
+('M01851', 'LAKSHMANAN S', 'HEAVY EQUP. OPERATOR', 'Company'),
+('930900336', 'AYYANAR P', 'DRIVER', 'Contract'),
+('930901905', 'RAJAN V', 'DRIVER', 'Contract'),
+('930906161', 'KALIDOSS V', 'DRIVER', 'Contract'),
+('930906162', 'POOBALAN N', 'DRIVER', 'Contract'),
+('930906163', 'GOBINATH K', 'DRIVER', 'Contract'),
+('930918019', 'VEERAMANI G', 'DRIVER', 'Contract'),
+('930920114', 'PALANI KUMAR P', 'DRIVER', 'Contract'),
+('930920550', 'SANKARGANESH R', 'DRIVER', 'Contract'),
+('930900314', 'MUNIASAMY S', 'DRIVER', 'Contract');
+
+select * from drivers;
+
+
+EXEC sp_rename 'RMCL_EMP_MASTER_UNIT_4X', 'vehis_req_by';
+
+select * from vehis_req_by;
+
+INSERT INTO vehicle (
+    Ddate, 
+    vehi_no, vehi_name, vehi_type, 
+    driver_id, driver_name, designation, 
+    emp_code, emp_name, 
+    start_from, destination, slipreq, 
+    start_km, start_time, end_km, end_time, vehi_status
+)
+SELECT 
+    GETDATE() AS Ddate,          -- current date
+    vm.vehi_no,
+    vm.vehi_name,
+    vm.vehi_type,
+    d.driver_id,
+    d.driver_name,
+    d.designation,
+    e.emp_code,
+    e.emp_name,
+    'Madurai' AS start_from,
+    'Chennai' AS destination,
+    'Required' AS slipreq,
+    12000 AS start_km,
+    '09:00' AS start_time,
+    12250 AS end_km,
+    '13:30' AS end_time,
+    'Completed' AS vehi_status
+FROM vehicle_master vm
+RIGHT JOIN drivers d ON vm.vehi_type = 'Car'
+RIGHT JOIN vehis_req_by e ON e.emp_code = 'M02139';
+
+INSERT INTO vehicle (
+    Ddate, vehi_no, vehi_name, vehi_type, 
+    driver_id, driver_name, designation, 
+    emp_code, emp_name, 
+    start_from, destination, slipreq, 
+    start_km, start_time, end_km, end_time, vehi_status
+)
+SELECT 
+    GETDATE(),
+    vm.vehi_no,
+    vm.vehi_name,
+    vm.vehi_type,
+    d.driver_id,
+    d.driver_name,
+    d.designation,
+    e.emp_code,
+    e.emp_name,
+    'Madurai',
+    'Chennai',
+    'Required',
+    10000,
+    '08:00',
+    10200,
+    '14:00',
+    'In Use'
+FROM vehicle_master vm
+CROSS JOIN drivers d
+CROSS JOIN vehis_req_by e;
+
+
+select * from vehicle;
+
+
+select * from vehis_req_by;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
